@@ -1,6 +1,6 @@
-// Light and dark for the demo pages, shared with the HaTeX project page and
-// manual (localStorage "hatex-theme"). Until the button is used, the pages
-// follow the system; a click sets and remembers the other theme.
+// Light and dark for the demo pages, shared with the HaTeX project page, its
+// manual and the site they are on (localStorage "theme"). Until a theme is
+// picked, the pages follow the system; a click sets and remembers the other.
 //
 // Load it in <head>, before the page paints: it sets data-color (the page's
 // colours, see theme.css) and data-theme (HaTeX's colours) on <html>.
@@ -8,9 +8,11 @@
   const html = document.documentElement;
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
   let saved = null;
-  try { saved = localStorage.getItem('hatex-theme'); } catch (_) {}
+  try { saved = localStorage.getItem('theme'); } catch (_) {}
   const apply = (choice) => {
     if (choice === 'light' || choice === 'dark') html.dataset.color = choice;
+    else delete html.dataset.color;
+    html.style.colorScheme = html.dataset.color || '';
     html.dataset.theme = html.dataset.color || 'auto';
   };
   apply(saved);
@@ -33,11 +35,14 @@
     };
     b.addEventListener('click', () => {
       const next = isDark() ? 'light' : 'dark';
-      apply(next);
-      try { localStorage.setItem('hatex-theme', next); } catch (_) {}
+      // Back to what the system has: follow it again.
+      const choice = (next === 'dark') === systemDark.matches ? 'system' : next;
+      try { localStorage.setItem('theme', choice); } catch (_) {}
+      apply(choice);
       show();
     });
     systemDark.addEventListener('change', show);
+    window.addEventListener('storage', (e) => { if (e.key === 'theme') { apply(e.newValue); show(); } });
     show();
     const corner = document.createElement('div');
     corner.className = 'corner';
