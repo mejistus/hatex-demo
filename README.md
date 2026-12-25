@@ -8,7 +8,7 @@ Three documents typeset in the browser by [HaTeX](https://mejistus.github.io/hat
 | [`slides/`](slides/) | [`slides.tex`](slides/slides.tex) | A beamer deck with blocks, columns and a full-screen presenter |
 | [`zh/`](zh/) | [`luoyang.tex`](zh/luoyang.tex) | 《洛陽伽藍記》序 set like an old book: vertical, right to left, ruled columns, 夾注 and 句讀 |
 
-There is no build step. Each page renders its `.tex` file with `lib/hatex.js` (HaTeX 3.1.0) in one line:
+There is no build step. Each page renders its `.tex` file with `lib/hatex.js` (HaTeX 3.1.1) in one line:
 
 ```js
 HaTeX.create({ animate: false }).render('#paper', 'diffusion.tex');
